@@ -2,3 +2,4 @@
 import Theorems.CartanBrauerHua.A
 import Theorems.CartanBrauerHua.B
 import Theorems.CartanBrauerHua.Equiv
+import Theorems.CartanBrauerHua.Proof
