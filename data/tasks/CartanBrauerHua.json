@@ -1,0 +1,14 @@
+{
+  "slug": "CartanBrauerHua",
+  "issue": "TuriMath/cartan-brauer-hua-theorem#1",
+  "tier": 3,
+  "source": "Wikipedia, Cartan–Brauer–Hua theorem; Lam, A First Course in Noncommutative Rings, Thm 13.17",
+  "statement_provenance": "blind-double",
+  "verdict": "proved",
+  "attempts": {"formalize_rounds": 1, "equiv": 1, "prove": 1},
+  "mathlib_lemmas": ["Subfield.sub_mem", "Subfield.inv_mem", "Subfield.mul_mem", "Semigroup.mem_center_iff", "inv_mul_cancel₀", "sub_eq_sub_iff_add_eq_add", "add_left_cancel"],
+  "calibration": false,
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "notes": "Elementary proof, no Hua identity needed: an element a of K commutes with every b outside K (compare conjugates of a by b and 1+b); then for g in K use x+g with x outside K. Only fiddly step was the noncommutative cancellation."
+}
