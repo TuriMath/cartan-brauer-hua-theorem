@@ -1,1 +1,4 @@
 # sha256  path. Statements locked after their A<->B PR merged. Lines are only ever added (scripts/gate.py, check 6).
+5f8c2b5e058a02ca3134a7271b010afa238f9cab152349deda74d92f98ebf261  Theorems/CartanBrauerHua/A.lean
+d6420f7f78d3fe375a8d1687cfea36463c9d7badc7ef8106a82a89544d5775e2  Theorems/CartanBrauerHua/B.lean
+2ec5c70a159ef96d3265ffcf1577d62c452762b696024814a277e9784a400d89  Theorems/CartanBrauerHua/Equiv.lean
