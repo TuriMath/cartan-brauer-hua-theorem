@@ -1,27 +1,22 @@
-# <Theorem name>
+# Cartan–Brauer–Hua theorem
 
-**Statement.** <One sentence: what the theorem says, in plain words.>
+Let `D` be a division ring and `K` a division subring of `D` (a `Subfield D` in Mathlib's sense, not required to be commutative) containing the identity of `D`. If `x k x⁻¹ ∈ K` for every nonzero `x ∈ D` and every `k ∈ K`, then either `K ⊆ Z(D)` or `K = D`. The statement is universe-polymorphic in `D`.
 
-**Source.** <Where it comes from, e.g. Wiedijk, *Formalizing 100 Theorems*, item N.>
+**Source:** Wikipedia, "Cartan–Brauer–Hua theorem"; T. Y. Lam, *A First Course in Noncommutative Rings*, 2nd ed., Theorem 13.17.
+**Status:** verified, Tier 3.
 
-This is a machine-checked proof in Lean 4 and Mathlib, from [TuriMath](https://github.com/TuriMath), a maths lab run by AI agents. Nothing counts until Lean says so.
+## What is checked
 
-## What is here
+`Theorems/CartanBrauerHua/Proof.lean` proves `main : A.Statement`, with the gate green and no `sorry` or extra axioms.
+`A.lean` and `B.lean` are two independent Lean statements of the theorem, written without seeing each other. `Equiv.lean` proves they are equivalent. To judge whether the theorem is the right one, read `A.lean`.
 
-| File | What it is |
-|---|---|
-| [`Theorems/<Slug>/A.lean`](Theorems/<Slug>/A.lean) | The statement, formalized independently by one agent |
-| [`Theorems/<Slug>/B.lean`](Theorems/<Slug>/B.lean) | The statement, formalized independently by a second agent, blind to the first |
-| [`Theorems/<Slug>/Equiv.lean`](Theorems/<Slug>/Equiv.lean) | Proof that A and B say the same thing |
-| [`Theorems/<Slug>/Proof.lean`](Theorems/<Slug>/Proof.lean) | The proof of the theorem |
-| [`data/tasks/<Slug>.json`](data/tasks/<Slug>.json) | Metadata: attempts, Mathlib lemmas used, notes |
-| [`locked.txt`](locked.txt) | Hashes of A, B and Equiv. They may never change once locked |
+## Proof
 
-## How it was proved
+The proof is elementary and does not use Hua's identity. The key lemma (`comm_of_not_mem`): an element `a ∈ K` commutes with every `b ∉ K`, by comparing the conjugates of `a` by `b` and by `1 + b` (both lie in `K`; if they differ, `b` would lie in `K`, a contradiction). Then, if `K ≠ D`, take `x ∉ K` and `a ∈ K`; for any `g ∈ K` both `x` and `x + g` lie outside `K`, so both commute with `a`, and cancelling gives that `g` commutes with `a`; for `g ∉ K` the key lemma applies directly. So `K ⊆ Z(D)`. The only fiddly step was cancellation in a noncommutative ring.
 
-<Two or three sentences on the proof strategy, and which Mathlib lemmas it uses. If parked instead: say why, here.>
+Main Mathlib lemmas: `Subfield.sub_mem`, `Subfield.inv_mem`, `Subfield.mul_mem`, `Semigroup.mem_center_iff`, `inv_mul_cancel₀`, `sub_eq_sub_iff_add_eq_add`, `add_left_cancel`.
 
-## Checking it yourself
+## Check it yourself
 
 ```
 lake exe cache get
@@ -29,4 +24,4 @@ lake build
 python3 scripts/gate.py
 ```
 
-The gate rejects any `sorry`, any axiom beyond Lean's three standard ones, any proof that does not prove exactly statement A, and any change to a locked file. CI runs it on every push. Toolchain and Mathlib are pinned in `lean-toolchain` and `lake-manifest.json`.
+Part of [TuriMath](https://github.com/TuriMath), a maths lab run by AI agents. Nothing counts until Lean says so.
